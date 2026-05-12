@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Help — Everything has a solution!</title>
+<meta name="description" content="Specialized Apple technical support for Mac, iPad & iPhone. We optimize your devices, run courses, and provide personalized consulting." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-deep:#0c0a2e; --bg-night:#14123a; --bg-card:#1a1746;
+    --magenta:#ff2e93; --magenta-bright:#ff3da3; --violet:#8b3dff;
+    --text:#f4f1ff; --text-muted:#b8b3d9; --line:rgba(255,255,255,0.08);
+    --grad-brand:linear-gradient(135deg,#ff2e93 0%,#8b3dff 100%);
+    --grad-bright:linear-gradient(135deg,#ff3da3 0%,#ff2e93 50%,#8b3dff 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Manrope',sans-serif;background:var(--bg-deep);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.07) 1px,transparent 0);background-size:24px 24px;pointer-events:none;z-index:0;opacity:.6;}
+  body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 10% 20%,rgba(139,61,255,.18),transparent 60%),radial-gradient(ellipse 50% 40% at 90% 80%,rgba(255,46,147,.15),transparent 60%);pointer-events:none;z-index:0;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+
+  /* LANG SWITCHER */
+  .lang-switcher{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,0.05);border:1px solid var(--line);border-radius:999px;padding:4px;}
+  .lang-btn{padding:5px 13px;border-radius:999px;border:none;background:transparent;color:var(--text-muted);font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all .2s;}
+  .lang-btn:hover{color:var(--text);}
+  .lang-btn.active{background:var(--grad-bright);color:#fff;box-shadow:0 2px 10px rgba(255,46,147,.4);}
+
+  /* NAVBAR */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:all .35s ease;}
+  .nav.scrolled{background:rgba(12,10,46,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:12px 0;}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);}
+  .brand img{width:44px;height:44px;object-fit:contain;}
+  .brand-name{font-family:'Syncopate',sans-serif;font-weight:700;font-size:15px;letter-spacing:.12em;}
+  .brand-tag{display:block;font-size:10px;color:var(--magenta);letter-spacing:.05em;margin-top:2px;}
+  .nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+  .nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.02em;transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad-brand);transition:width .3s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .nav .mobile-only{display:none;}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-family:'Manrope',sans-serif;font-weight:600;font-size:14px;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:none;transition:all .25s ease;white-space:nowrap;}
+  .btn-primary{background:var(--grad-bright);color:#fff;box-shadow:0 6px 24px rgba(255,46,147,.35);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,46,147,.5);}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.12);}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 100px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(255,46,147,.1);border:1px solid rgba(255,46,147,.3);border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--magenta-bright);margin-bottom:28px;text-transform:uppercase;}
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--magenta);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.3);}}
+  .hero h1{font-family:'Syncopate',sans-serif;font-weight:700;font-size:clamp(1.9rem,5vw,4.2rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:28px;}
+  .accent{background:var(--grad-bright);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero p.lead{font-size:1.1rem;color:var(--text-muted);margin-bottom:40px;max-width:540px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line);}
+  .stat-num{font-family:'Syncopate',sans-serif;font-size:2rem;font-weight:700;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .stat-label{font-size:11px;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;margin-top:4px;}
+  .hero-visual{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(255,46,147,.25),0 0 0 1px rgba(255,46,147,.4);}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  /* SECTIONS */
+  section{padding:100px 0;position:relative;}
+  .section-head{margin-bottom:64px;max-width:720px;}
+  .section-eyebrow{display:inline-block;font-family:'Syncopate',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--magenta-bright);margin-bottom:16px;text-transform:uppercase;}
+  .section-title{font-family:'Syncopate',sans-serif;font-weight:700;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.01em;margin-bottom:20px;}
+  .section-sub{font-size:1.05rem;color:var(--text-muted);}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+  .service-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:all .35s cubic-bezier(.2,.8,.2,1);}
+  .service-card:hover{transform:translateY(-6px);border-color:rgba(255,46,147,.4);box-shadow:0 24px 60px rgba(255,46,147,.15);}
+  .service-card .img-wrap{aspect-ratio:1;overflow:hidden;}
+  .service-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .service-card:hover .img-wrap img{transform:scale(1.04);}
+  .service-card .body{padding:28px;}
+  .service-card .tag{font-family:'Syncopate',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--magenta-bright);margin-bottom:10px;text-transform:uppercase;}
+  .service-card h3{font-family:'Syncopate',sans-serif;font-size:.95rem;font-weight:700;line-height:1.25;letter-spacing:.02em;margin-bottom:12px;}
+  .service-card p{color:var(--text-muted);font-size:.93rem;}
+  .service-card .arrow{margin-top:20px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--magenta-bright);text-decoration:none;transition:gap .25s;}
+  .service-card .arrow:hover{gap:12px;}
+
+  /* SPLIT */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .split.reverse{direction:rtl;}
+  .split.reverse>*{direction:ltr;}
+  .split-img{border-radius:24px;overflow:hidden;aspect-ratio:1;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid var(--line);}
+  .split-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .feature-list{list-style:none;margin-top:32px;}
+  .feature-list li{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.97rem;color:var(--text-muted);}
+  .feature-list li:last-child{border-bottom:none;}
+  .check{width:22px;height:22px;border-radius:50%;background:var(--grad-brand);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+  .check svg{width:12px;height:12px;}
+
+  /* COURSES */
+  .courses{background:linear-gradient(180deg,transparent,rgba(139,61,255,.06),transparent);}
+  .course-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-top:36px;}
+  .course-pill{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;transition:all .3s ease;font-family:'Syncopate',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;}
+  .course-pill:hover{background:rgba(255,46,147,.08);border-color:rgba(255,46,147,.3);transform:translateY(-3px);}
+  .course-pill .icon{display:block;font-size:1.5rem;margin-bottom:8px;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+
+  /* CTA STRIP */
+  .cta-strip{background:var(--grad-bright);border-radius:32px;padding:60px 48px;text-align:center;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(255,46,147,.4);}
+  .cta-strip::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,.15) 1px,transparent 0);background-size:28px 28px;opacity:.6;}
+  .cta-strip>*{position:relative;z-index:1;}
+  .cta-strip h2{font-family:'Syncopate',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;line-height:1.1;margin-bottom:16px;color:#fff;}
+  .cta-strip p{color:rgba(255,255,255,.95);font-size:1.05rem;max-width:560px;margin:0 auto 32px;}
+  .cta-strip .btn-primary{background:#fff;color:var(--magenta);}
+  .cta-strip .btn-primary:hover{background:var(--bg-deep);color:#fff;}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .contact-info{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:28px;padding:48px;}
+  .contact-method{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);transition:all .25s;}
+  .contact-method:hover{padding-left:8px;}
+  .contact-method:last-child{border-bottom:none;}
+  .contact-icon{width:48px;height:48px;border-radius:14px;background:var(--grad-brand);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .contact-icon svg{width:22px;height:22px;color:#fff;}
+  .contact-label{font-size:11px;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;}
+  .contact-value{font-size:1.05rem;font-weight:600;margin-top:2px;}
+  .contact-img{border-radius:28px;overflow:hidden;aspect-ratio:1;box-shadow:0 30px 80px rgba(139,61,255,.3);border:1px solid rgba(255,46,147,.3);}
+  .contact-img img{width:100%;height:100%;object-fit:cover;}
+
+  /* FOOTER */
+  footer{padding:48px 0 32px;border-top:1px solid var(--line);margin-top:60px;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .footer-inner p{color:var(--text-muted);font-size:14px;}
+  .footer-tag{font-family:'Syncopate',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--magenta-bright);text-transform:uppercase;}
+
+  /* FLOATING WA */
+  .float-wa{position:fixed;bottom:24px;right:24px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.5);z-index:99;transition:transform .25s;cursor:pointer;}
+  .float-wa:hover{transform:scale(1.08);}
+  .float-wa svg{width:30px;height:30px;color:#fff;}
+  .float-wa::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid #25d366;animation:ringPulse 2s ease-out infinite;opacity:0;}
+  @keyframes ringPulse{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.5);opacity:0;}}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* RESPONSIVE */
+  @media(max-width:960px){
+    .hero-grid,.split,.contact-grid{grid-template-columns:1fr;gap:40px;}
+    .split.reverse{direction:ltr;}
+    .hero{padding:120px 0 60px;}
+    .hero-stats{gap:24px;flex-wrap:wrap;}
+    section{padding:70px 0;}
+    .nav-links{display:none;}
+    .nav .mobile-only{display:inline-flex;}
+    .contact-info{padding:32px 24px;}
+    .cta-strip{padding:44px 24px;}
+  }
+  @media(max-width:500px){
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .hero-actions .btn{justify-content:center;}
+    .hero-stats{gap:20px;}
+    .stat-num{font-size:1.5rem;}
+    .lang-btn{padding:4px 9px;font-size:11px;}
+  }
+
+  /* IMAGE OVERLAYS */
+  .img-overlay-wrap{position:relative;overflow:hidden;}
+  .img-overlay-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .img-overlay{
+    position:absolute;bottom:0;left:0;right:0;
+    padding:20px 22px;
+    background:linear-gradient(to top,rgba(8,6,30,.92) 0%,rgba(8,6,30,.6) 60%,transparent 100%);
+    transition:opacity .3s ease;
+  }
+  .img-overlay-title{
+    font-family:'Syncopate',sans-serif;
+    font-weight:700;font-size:.85rem;
+    line-height:1.25;letter-spacing:.04em;
+    color:#fff;margin-bottom:4px;
+    text-shadow:0 2px 8px rgba(0,0,0,.6);
+  }
+  .img-overlay-sub{
+    font-size:.78rem;color:rgba(255,255,255,.8);
+    line-height:1.4;
+    text-shadow:0 1px 4px rgba(0,0,0,.5);
+  }
+  /* larger overlay for split-img panels */
+  .split-img .img-overlay{padding:28px 30px;}
+  .split-img .img-overlay-title{font-size:1rem;margin-bottom:6px;}
+  .split-img .img-overlay-sub{font-size:.88rem;}
+  /* hero visual overlay */
+  .hero-visual .img-overlay{padding:24px 26px;}
+  .hero-visual .img-overlay-title{font-size:.95rem;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <img src="assets/logo.png" alt="Digital Help" />
+      <div>
+        <span class="brand-name">DIGITAL HELP</span>
+        <span class="brand-tag" data-i18n="tagline"></span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_services"></a></li>
+      <li><a href="#courses" data-i18n="nav_courses"></a></li>
+      <li><a href="#sme" data-i18n="nav_sme"></a></li>
+      <li><a href="#contact" data-i18n="nav_contact"></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="pt">PT</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+      <a href="https://wa.me/573169141261" target="_blank" rel="noopener" class="btn btn-primary mobile-only">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow"></span></div>
+        <h1 data-i18n="hero_h1"></h1>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <div class="hero-actions">
+          <a href="https://wa.me/573169141261" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+            <span data-i18n="hero_cta1"></span>
+          </a>
+          <a href="#services" class="btn btn-ghost" data-i18n="hero_cta2"></a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">100%</div><div class="stat-label" data-i18n="stat1"></div></div>
+          <div><div class="stat-num">∞</div><div class="stat-label" data-i18n="stat3"></div></div>
+        </div>
+      </div>
+      <div class="hero-visual img-overlay-wrap reveal">
+        <img src="assets/hero-left.png" alt="Mac iPad iPhone" />
+        <div class="img-overlay">
+          <div class="img-overlay-title" data-i18n="ov_hero_title"></div>
+          <div class="img-overlay-sub" data-i18n="ov_hero_sub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEED -->
+<section>
+  <div class="container">
+    <div class="split">
+      <div class="split-img img-overlay-wrap reveal">
+        <img src="assets/speed.png" alt="Speed recovery" />
+        <div class="img-overlay">
+          <div class="img-overlay-title" data-i18n="ov_speed_title"></div>
+          <div class="img-overlay-sub" data-i18n="ov_speed_sub"></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-eyebrow" data-i18n="sp_eye"></span>
+        <h2 class="section-title" data-i18n="sp_h2"></h2>
+        <p class="section-sub" data-i18n="sp_sub"></p>
+        <ul class="feature-list">
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sp_f1"></span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sp_f2"></span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sp_f3"></span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sp_f4"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-i18n="sv_eye"></span>
+      <h2 class="section-title" data-i18n="sv_h2"></h2>
+      <p class="section-sub" data-i18n="sv_sub"></p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="img-wrap img-overlay-wrap">
+          <img src="assets/aproveche.png" alt="Maximize" />
+          <div class="img-overlay">
+            <div class="img-overlay-title" data-i18n="ov_sv1_title"></div>
+            <div class="img-overlay-sub" data-i18n="ov_sv1_sub"></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="tag" data-i18n="sv1_tag"></div>
+          <h3 data-i18n="sv1_h3"></h3>
+          <p data-i18n="sv1_p"></p>
+          <a href="#contact" class="arrow"><span data-i18n="more"></span> →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="img-wrap img-overlay-wrap">
+          <img src="assets/clasificar.png" alt="Organize" />
+          <div class="img-overlay">
+            <div class="img-overlay-title" data-i18n="ov_sv2_title"></div>
+            <div class="img-overlay-sub" data-i18n="ov_sv2_sub"></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="tag" data-i18n="sv2_tag"></div>
+          <h3 data-i18n="sv2_h3"></h3>
+          <p data-i18n="sv2_p"></p>
+          <a href="#contact" class="arrow"><span data-i18n="more"></span> →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="img-wrap img-overlay-wrap">
+          <img src="assets/asesoria.png" alt="Advisory" />
+          <div class="img-overlay">
+            <div class="img-overlay-title" data-i18n="ov_sv3_title"></div>
+            <div class="img-overlay-sub" data-i18n="ov_sv3_sub"></div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="tag" data-i18n="sv3_tag"></div>
+          <h3 data-i18n="sv3_h3"></h3>
+          <p data-i18n="sv3_p"></p>
+          <a href="#contact" class="arrow"><span data-i18n="more"></span> →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="courses">
+  <div class="container">
+    <div class="split reverse">
+      <div class="split-img img-overlay-wrap reveal">
+        <img src="assets/cursos.png" alt="Courses" />
+        <div class="img-overlay">
+          <div class="img-overlay-title" data-i18n="ov_cr_title"></div>
+          <div class="img-overlay-sub" data-i18n="ov_cr_sub"></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-eyebrow" data-i18n="cr_eye"></span>
+        <h2 class="section-title" data-i18n="cr_h2"></h2>
+        <p class="section-sub" data-i18n="cr_sub"></p>
+        <div class="course-pills">
+          <div class="course-pill"><span class="icon">⌘</span>MacOS</div>
+          <div class="course-pill"><span class="icon">▢</span>iPadOS</div>
+          <div class="course-pill"><span class="icon">◉</span>iPhoneOS</div>
+          <div class="course-pill"><span class="icon">¶</span>Pages</div>
+          <div class="course-pill"><span class="icon">#</span>Numbers</div>
+          <div class="course-pill"><span class="icon">▷</span>Keynote</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SME -->
+<section id="sme">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <span class="section-eyebrow" data-i18n="sm_eye"></span>
+        <h2 class="section-title" data-i18n="sm_h2"></h2>
+        <p class="section-sub" data-i18n="sm_sub"></p>
+        <ul class="feature-list">
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sm_f1"></span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sm_f2"></span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="sm_f3"></span></li>
+        </ul>
+      </div>
+      <div class="split-img img-overlay-wrap reveal">
+        <img src="assets/pymes.png" alt="SME consulting" />
+        <div class="img-overlay">
+          <div class="img-overlay-title" data-i18n="ov_sm_title"></div>
+          <div class="img-overlay-sub" data-i18n="ov_sm_sub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section>
+  <div class="container">
+    <div class="split reverse">
+      <div class="split-img img-overlay-wrap reveal">
+        <img src="assets/ecosistema.png" alt="MacOS iOS ecosystem" />
+        <div class="img-overlay">
+          <div class="img-overlay-title" data-i18n="ov_ec_title"></div>
+          <div class="img-overlay-sub" data-i18n="ov_ec_sub"></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-eyebrow" data-i18n="ec_eye"></span>
+        <h2 class="section-title" data-i18n="ec_h2"></h2>
+        <p class="section-sub" data-i18n="ec_sub"></p>
+        <div class="hero-actions" style="margin-top:32px;">
+          <a href="#contact" class="btn btn-primary" data-i18n="ec_cta"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section>
+  <div class="container">
+    <div class="cta-strip reveal">
+      <h2 data-i18n="cta_h2"></h2>
+      <p data-i18n="cta_p"></p>
+      <a href="https://wa.me/573169141261" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="cta_btn"></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-eyebrow" data-i18n="ct_eye"></span>
+        <h2 class="section-title" data-i18n="ct_h2"></h2>
+        <p class="section-sub" style="margin-bottom:32px;" data-i18n="ct_sub"></p>
+        <div class="contact-info">
+          <a href="https://wa.me/573169141261" target="_blank" rel="noopener" class="contact-method">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">+57 316 914 1261</div>
+            </div>
+          </a>
+          <a href="mailto:alex@digitechelp.com" class="contact-method">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">alex@digitechelp.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-img img-overlay-wrap reveal">
+        <img src="assets/contacto.png" alt="Contact" />
+        <div class="img-overlay">
+          <div class="img-overlay-title" data-i18n="ov_ct_title"></div>
+          <div class="img-overlay-sub" data-i18n="ov_ct_sub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="Digital Help" width="36" />
+        <div>
+          <span class="brand-name">DIGITAL HELP</span>
+          <span class="brand-tag" data-i18n="tagline"></span>
+        </div>
+      </a>
+      <p data-i18n="footer_copy"></p>
+      <p class="footer-tag" data-i18n="footer_tag"></p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/573169141261" target="_blank" rel="noopener" class="float-wa" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+</a>
+
+<script>
+/* ══════════════════════════════════════════════
+   TRANSLATION DICTIONARY
+   All text keys mapped for EN · FR · PT
+══════════════════════════════════════════════ */
+const T = {
+  en: {
+    tagline:"Everything has a solution!",
+    nav_services:"Services", nav_courses:"Courses", nav_sme:"SMEs", nav_contact:"Contact",
+    hero_eyebrow:"Specialized Apple Technical Support",
+    hero_h1:"TIME TO OPTIMIZE YOUR MAC, IPAD & IPHONE",
+    hero_lead:"At Digital Help, we offer technology solutions tailored to your needs. We update your software, clear out unnecessary files, and tune up your Mac, iPad, or iPhone so it runs like new again.",
+    hero_cta1:"Request a diagnosis", hero_cta2:"View services →",
+    stat1:"Apple Ecosystem", stat2:"Support", stat3:"Solutions",
+    sp_eye:"Performance",
+    sp_h2:"Recover your device speed — today!",
+    sp_sub:"Get specialized technical help for any issue on your Apple devices. Real diagnosis, real people, real results.",
+    sp_f1:"Full system and app diagnostic", sp_f2:"Unnecessary files and cache cleanup",
+    sp_f3:"Safe software updates for your device", sp_f4:"Personalized maintenance recommendations",
+    sv_eye:"Services",
+    sv_h2:"Solutions for every Apple device",
+    sv_sub:"From Mac to iPhone, individual users to small businesses — we cover the entire ecosystem.",
+    sv1_tag:"01 · Productivity", sv1_h3:"Maximize your devices",
+    sv1_p:"Unlock the full potential of your Mac, iPhone, iPad, and apps — far beyond everyday basic use.",
+    sv2_tag:"02 · Organization", sv2_h3:"File & folder mastery",
+    sv2_p:"Organize your photos, emails, and files with systems that work and that you can actually maintain.",
+    sv3_tag:"03 · Advisory", sv3_h3:"Personalized advisory",
+    sv3_p:"Expert guidance when buying computers, devices, and peripherals. Get exactly what you need.",
+    more:"Learn more",
+    cr_eye:"Courses · And more",
+    cr_h2:"Courses to master your ecosystem",
+    cr_sub:"Learn to use the full power of your Apple devices and native apps. In-person or remote, at your own pace.",
+    sm_eye:"SMEs",
+    sm_h2:"Consulting for SMEs using Mac",
+    sm_sub:"Strategic support for small and medium businesses running Apple devices. We optimize your workflow, apps, and team productivity.",
+    sm_f1:"Device fleet audit", sm_f2:"Mac, iPad & iPhone team integration", sm_f3:"Group training on Apple applications",
+    ec_eye:"Ecosystem",
+    ec_h2:"Solutions & benefits of the MacOS · iOS ecosystem",
+    ec_sub:"When your devices speak the same language, everything flows. We help you leverage iCloud, Continuity, Handoff, AirDrop, and all native tools.",
+    ec_cta:"Talk to an expert",
+    cta_h2:"Everything has a solution!",
+    cta_p:"Whatever the issue with your Mac, iPad, or iPhone — we have the answer. Reach out today.",
+    cta_btn:"Message us on WhatsApp",
+    ct_eye:"Contact us",
+    ct_h2:"Let's talk about your device",
+    ct_sub:"Tell us what's happening. We'll get back to you quickly and stay by your side until everything works like new.",
+    footer_copy:"© 2026 Digital Help. All rights reserved.",
+    footer_tag:"Apple Support · Courses · SMEs",
+    // Image overlays
+    ov_hero_title:"Time to optimize your Mac, iPad & iPhone",
+    ov_hero_sub:"Specialized Apple technical support",
+    ov_speed_title:"Recover your device speed today!",
+    ov_speed_sub:"Get expert help for any Apple device issue",
+    ov_sv1_title:"Maximize your devices",
+    ov_sv1_sub:"Unlock the full potential of your Mac, iPhone & iPad",
+    ov_sv2_title:"File & folder mastery",
+    ov_sv2_sub:"Organize your photos, emails and files",
+    ov_sv3_title:"Personalized advisory",
+    ov_sv3_sub:"Expert guidance when buying Apple devices",
+    ov_cr_title:"Courses — MacOS · iPadOS · iPhoneOS",
+    ov_cr_sub:"Pages · Numbers · Keynote · and more",
+    ov_sm_title:"Consulting for SMEs using Mac",
+    ov_sm_sub:"Optimize your team's Apple workflow",
+    ov_ec_title:"Solutions & benefits of MacOS · iOS",
+    ov_ec_sub:"iCloud · Continuity · Handoff · AirDrop",
+    ov_ct_title:"Contact Digital Help",
+    ov_ct_sub:"WhatsApp · +57 316 914 1261",
+  },
+
+  fr: {
+    tagline:"Tout a une solution !",
+    nav_services:"Services", nav_courses:"Cours", nav_sme:"PME", nav_contact:"Contact",
+    hero_eyebrow:"Assistance Technique Apple Spécialisée",
+    hero_h1:"IL EST TEMPS D'OPTIMISER VOTRE MAC, IPAD ET IPHONE",
+    hero_lead:"Chez Digital Help, nous offrons des solutions technologiques adaptées à vos besoins. Nous mettons à jour vos logiciels, supprimons les fichiers inutiles et optimisons votre Mac, iPad ou iPhone pour qu'il retrouve sa vitesse d'origine.",
+    hero_cta1:"Demander un diagnostic", hero_cta2:"Voir les services →",
+    stat1:"Écosystème Apple", stat2:"Assistance", stat3:"Solutions",
+    sp_eye:"Performance",
+    sp_h2:"Récupérez la vitesse de vos appareils — dès aujourd'hui !",
+    sp_sub:"Bénéficiez d'une assistance technique spécialisée pour tout problème sur vos appareils Apple. Diagnostic réel, personnes réelles, résultats concrets.",
+    sp_f1:"Diagnostic complet du système et des applications", sp_f2:"Suppression des fichiers inutiles et du cache",
+    sp_f3:"Mise à jour sécurisée du logiciel de votre appareil", sp_f4:"Recommandations de maintenance personnalisées",
+    sv_eye:"Services",
+    sv_h2:"Solutions pour chaque appareil Apple",
+    sv_sub:"Du Mac à l'iPhone, des particuliers aux petites entreprises — nous couvrons tout l'écosystème.",
+    sv1_tag:"01 · Productivité", sv1_h3:"Exploitez vos appareils au maximum",
+    sv1_p:"Débloquez tout le potentiel de votre Mac, iPhone, iPad et leurs applications — bien au-delà d'une utilisation basique.",
+    sv2_tag:"02 · Organisation", sv2_h3:"Maîtrise des fichiers et dossiers",
+    sv2_p:"Organisez vos photos, e-mails et fichiers avec des systèmes qui fonctionnent et que vous pouvez maintenir.",
+    sv3_tag:"03 · Conseil", sv3_h3:"Conseil personnalisé",
+    sv3_p:"Accompagnement expert lors de l'achat d'ordinateurs, d'appareils et de périphériques. Choisissez ce dont vous avez vraiment besoin.",
+    more:"En savoir plus",
+    cr_eye:"Cours · Et plus encore",
+    cr_h2:"Cours pour maîtriser votre écosystème",
+    cr_sub:"Apprenez à exploiter pleinement vos appareils Apple et applications natives. En présentiel ou à distance, à votre rythme.",
+    sm_eye:"PME",
+    sm_h2:"Consulting pour les PME utilisant Mac",
+    sm_sub:"Accompagnement stratégique pour les petites et moyennes entreprises avec des appareils Apple. Nous optimisons vos flux de travail, vos applications et la productivité de votre équipe.",
+    sm_f1:"Audit du parc d'appareils", sm_f2:"Intégration Mac, iPad et iPhone au sein des équipes", sm_f3:"Formation collective sur les applications Apple",
+    ec_eye:"Écosystème",
+    ec_h2:"Solutions et avantages de l'écosystème MacOS · iOS",
+    ec_sub:"Quand vos appareils parlent le même langage, tout coule de source. Nous vous aidons à tirer parti d'iCloud, Continuity, Handoff, AirDrop et de tous les outils natifs.",
+    ec_cta:"Parler à un expert",
+    cta_h2:"Tout a une solution !",
+    cta_p:"Quel que soit le problème avec votre Mac, iPad ou iPhone — nous avons la réponse. Contactez-nous dès aujourd'hui.",
+    cta_btn:"Écrire sur WhatsApp",
+    ct_eye:"Contactez-nous",
+    ct_h2:"Parlons de votre appareil",
+    ct_sub:"Dites-nous ce qui se passe. Nous répondons rapidement et vous accompagnons jusqu'à ce que votre appareil fonctionne comme neuf.",
+    footer_copy:"© 2026 Digital Help. Tous droits réservés.",
+    footer_tag:"Support Apple · Cours · PME",
+    // Image overlays
+    ov_hero_title:"Il est temps d'optimiser votre Mac, iPad et iPhone",
+    ov_hero_sub:"Assistance technique Apple spécialisée",
+    ov_speed_title:"Récupérez la vitesse de vos appareils dès aujourd'hui !",
+    ov_speed_sub:"Aide experte pour tout problème sur vos appareils Apple",
+    ov_sv1_title:"Exploitez vos appareils au maximum",
+    ov_sv1_sub:"Tout le potentiel de votre Mac, iPhone et iPad",
+    ov_sv2_title:"Maîtrise des fichiers et dossiers",
+    ov_sv2_sub:"Organisez vos photos, e-mails et fichiers",
+    ov_sv3_title:"Conseil personnalisé",
+    ov_sv3_sub:"Accompagnement expert lors de l'achat de vos appareils",
+    ov_cr_title:"Cours — MacOS · iPadOS · iPhoneOS",
+    ov_cr_sub:"Pages · Numbers · Keynote · et plus encore",
+    ov_sm_title:"Consulting pour les PME utilisant Mac",
+    ov_sm_sub:"Optimisez le flux de travail Apple de votre équipe",
+    ov_ec_title:"Solutions et avantages de MacOS · iOS",
+    ov_ec_sub:"iCloud · Continuity · Handoff · AirDrop",
+    ov_ct_title:"Contactez Digital Help",
+    ov_ct_sub:"WhatsApp · +57 316 914 1261",
+  },
+
+  pt: {
+    tagline:"Tudo tem solução!",
+    nav_services:"Serviços", nav_courses:"Cursos", nav_sme:"PMEs", nav_contact:"Contato",
+    hero_eyebrow:"Assistência Técnica Apple Especializada",
+    hero_h1:"É HORA DE OTIMIZAR SEU MAC, IPAD E IPHONE",
+    hero_lead:"Na Digital Help, oferecemos soluções tecnológicas de acordo com as suas necessidades. Atualizamos seus programas, eliminamos arquivos desnecessários e otimizamos seu Mac, iPad ou iPhone para que recupere a velocidade original.",
+    hero_cta1:"Solicitar diagnóstico", hero_cta2:"Ver serviços →",
+    stat1:"Ecossistema Apple", stat2:"Suporte", stat3:"Soluções",
+    sp_eye:"Desempenho",
+    sp_h2:"Recupere a velocidade do seu dispositivo — hoje!",
+    sp_sub:"Obtenha assistência técnica especializada para qualquer problema nos seus dispositivos Apple. Diagnóstico real, pessoas reais, resultados reais.",
+    sp_f1:"Diagnóstico completo do sistema e dos aplicativos", sp_f2:"Limpeza de arquivos desnecessários e cache",
+    sp_f3:"Atualização segura do software do dispositivo", sp_f4:"Recomendações personalizadas de manutenção",
+    sv_eye:"Serviços",
+    sv_h2:"Soluções para cada dispositivo Apple",
+    sv_sub:"Do Mac ao iPhone, do usuário individual à pequena empresa — cobrimos todo o ecossistema.",
+    sv1_tag:"01 · Produtividade", sv1_h3:"Aproveite seus dispositivos ao máximo",
+    sv1_p:"Desbloqueie todo o potencial do seu Mac, iPhone, iPad e aplicativos — muito além do uso básico diário.",
+    sv2_tag:"02 · Organização", sv2_h3:"Domínio de arquivos e pastas",
+    sv2_p:"Organize suas fotos, e-mails e arquivos com sistemas que realmente funcionam e que você consegue manter.",
+    sv3_tag:"03 · Consultoria", sv3_h3:"Assessoria personalizada",
+    sv3_p:"Orientação especializada na compra de computadores, dispositivos e periféricos. Escolha exatamente o que você precisa.",
+    more:"Saiba mais",
+    cr_eye:"Cursos · Entre outros",
+    cr_h2:"Cursos para dominar seu ecossistema",
+    cr_sub:"Aprenda a usar todo o potencial dos seus dispositivos Apple e aplicativos nativos. Presencial ou remoto, no seu ritmo.",
+    sm_eye:"PMEs",
+    sm_h2:"Consultoria para PMEs que usam Mac",
+    sm_sub:"Acompanhamento estratégico para pequenas e médias empresas com dispositivos Apple. Otimizamos fluxo de trabalho, aplicativos e produtividade da equipe.",
+    sm_f1:"Auditoria do parque de dispositivos", sm_f2:"Integração Mac, iPad e iPhone da equipe", sm_f3:"Treinamento em grupo em aplicativos Apple",
+    ec_eye:"Ecossistema",
+    ec_h2:"Soluções e vantagens do ecossistema MacOS · iOS",
+    ec_sub:"Quando seus dispositivos falam a mesma língua, tudo flui. Ajudamos você a aproveitar iCloud, Continuity, Handoff, AirDrop e todas as ferramentas nativas.",
+    ec_cta:"Falar com um especialista",
+    cta_h2:"Tudo tem solução!",
+    cta_p:"Seja qual for o problema com seu Mac, iPad ou iPhone — temos a resposta. Entre em contato hoje mesmo.",
+    cta_btn:"Escrever no WhatsApp",
+    ct_eye:"Fale conosco",
+    ct_h2:"Vamos falar sobre o seu dispositivo",
+    ct_sub:"Conte-nos o que está acontecendo. Respondemos rapidamente e ficamos com você até o dispositivo funcionar como novo.",
+    footer_copy:"© 2026 Digital Help. Todos os direitos reservados.",
+    footer_tag:"Suporte Apple · Cursos · PMEs",
+    // Image overlays
+    ov_hero_title:"É hora de otimizar seu Mac, iPad e iPhone",
+    ov_hero_sub:"Assistência técnica Apple especializada",
+    ov_speed_title:"Recupere a velocidade do seu dispositivo hoje!",
+    ov_speed_sub:"Ajuda especializada para qualquer problema Apple",
+    ov_sv1_title:"Aproveite seus dispositivos ao máximo",
+    ov_sv1_sub:"Todo o potencial do seu Mac, iPhone e iPad",
+    ov_sv2_title:"Domínio de arquivos e pastas",
+    ov_sv2_sub:"Organize suas fotos, e-mails e arquivos",
+    ov_sv3_title:"Assessoria personalizada",
+    ov_sv3_sub:"Orientação especializada na compra de dispositivos Apple",
+    ov_cr_title:"Cursos — MacOS · iPadOS · iPhoneOS",
+    ov_cr_sub:"Pages · Numbers · Keynote · e muito mais",
+    ov_sm_title:"Consultoria para PMEs que usam Mac",
+    ov_sm_sub:"Otimize o fluxo de trabalho Apple da sua equipe",
+    ov_ec_title:"Soluções e vantagens de MacOS · iOS",
+    ov_ec_sub:"iCloud · Continuity · Handoff · AirDrop",
+    ov_ct_title:"Contate a Digital Help",
+    ov_ct_sub:"WhatsApp · +57 316 914 1261",
+  },
+
+  es: {
+    tagline:"¡Todo tiene solución!",
+    nav_services:"Servicios", nav_courses:"Cursos", nav_sme:"PYMES", nav_contact:"Contacto",
+    hero_eyebrow:"Asistencia Técnica Apple Especializada",
+    hero_h1:"ES MOMENTO DE OPTIMIZAR SU MAC, IPAD E IPHONE",
+    hero_lead:"En Digital Help, ofrecemos soluciones tecnológicas de acuerdo a sus necesidades. Actualizamos sus programas, eliminamos archivos innecesarios y optimizamos su Mac, iPad o iPhone para que recupere su velocidad original.",
+    hero_cta1:"Solicitar diagnóstico", hero_cta2:"Ver servicios →",
+    stat1:"Ecosistema Apple", stat2:"Soporte", stat3:"Soluciones",
+    sp_eye:"Rendimiento",
+    sp_h2:"¡Recupere la velocidad de sus dispositivos hoy mismo!",
+    sp_sub:"Obtenga asistencia técnica especializada para resolver cualquier problema en sus dispositivos Apple. Diagnóstico real, personas reales, resultados reales.",
+    sp_f1:"Diagnóstico integral del sistema y las aplicaciones", sp_f2:"Limpieza de archivos innecesarios y caché",
+    sp_f3:"Actualización segura del software del dispositivo", sp_f4:"Recomendaciones de mantenimiento personalizadas",
+    sv_eye:"Servicios",
+    sv_h2:"Soluciones para cada dispositivo Apple",
+    sv_sub:"Del Mac al iPhone, del usuario individual a la PYME — cubrimos todo el ecosistema.",
+    sv1_tag:"01 · Productividad", sv1_h3:"Aproveche al máximo sus dispositivos",
+    sv1_p:"Desbloquee todo el potencial de su Mac, iPhone, iPad y sus aplicaciones — mucho más allá del uso básico diario.",
+    sv2_tag:"02 · Organización", sv2_h3:"Dominio de archivos y carpetas",
+    sv2_p:"Organice sus fotos, correos y archivos con sistemas que realmente funcionan y que puede mantener.",
+    sv3_tag:"03 · Asesoría", sv3_h3:"Asesoría personalizada",
+    sv3_p:"Orientación experta en la compra de computadores, dispositivos y periféricos. Elija exactamente lo que necesita.",
+    more:"Conocer más",
+    cr_eye:"Cursos · Entre otros",
+    cr_h2:"Cursos para dominar su ecosistema",
+    cr_sub:"Aprenda a usar todo el potencial de sus dispositivos y aplicaciones nativas de Apple. Sesiones presenciales o remotas, a su ritmo.",
+    sm_eye:"PYMES",
+    sm_h2:"Consultoría para PYMES usuarias de Mac",
+    sm_sub:"Acompañamiento estratégico para pequeñas y medianas empresas con dispositivos Apple. Optimizamos su flujo de trabajo, aplicaciones y productividad del equipo.",
+    sm_f1:"Auditoría del parque de dispositivos", sm_f2:"Integración Mac, iPad e iPhone del equipo", sm_f3:"Capacitación grupal en aplicaciones Apple",
+    ec_eye:"Ecosistema",
+    ec_h2:"Soluciones y ventajas del ecosistema MacOS · iOS",
+    ec_sub:"Cuando sus dispositivos hablan el mismo idioma, todo fluye. Le ayudamos a aprovechar iCloud, Continuity, Handoff, AirDrop y todas las herramientas nativas a su disposición.",
+    ec_cta:"Hablar con un experto",
+    cta_h2:"¡Todo tiene solución!",
+    cta_p:"Sea cual sea el problema con su Mac, iPad o iPhone — tenemos la respuesta. Hable con nosotros hoy mismo.",
+    cta_btn:"Escribir por WhatsApp",
+    ct_eye:"Contáctenos",
+    ct_h2:"Hablemos de su dispositivo",
+    ct_sub:"Cuéntenos qué está pasando. Le respondemos pronto y le acompañamos hasta que su equipo funcione como nuevo.",
+    footer_copy:"© 2026 Digital Help. Todos los derechos reservados.",
+    footer_tag:"Asistencia Apple · Cursos · PYMES",
+    // Image overlays
+    ov_hero_title:"Es momento de optimizar su Mac, iPad e iPhone",
+    ov_hero_sub:"Asistencia técnica Apple especializada",
+    ov_speed_title:"¡Recupere la velocidad de sus dispositivos hoy mismo!",
+    ov_speed_sub:"Ayuda experta para cualquier problema en su dispositivo Apple",
+    ov_sv1_title:"Aproveche al máximo sus dispositivos",
+    ov_sv1_sub:"Todo el potencial de su Mac, iPhone e iPad",
+    ov_sv2_title:"Dominio de archivos y carpetas",
+    ov_sv2_sub:"Organice sus fotos, correos y archivos",
+    ov_sv3_title:"Asesoría personalizada",
+    ov_sv3_sub:"Orientación experta en la compra de dispositivos Apple",
+    ov_cr_title:"Cursos — MacOS · iPadOS · iPhoneOS",
+    ov_cr_sub:"Pages · Numbers · Keynote · entre otros",
+    ov_sm_title:"Consultoría para PYMES usuarias de Mac",
+    ov_sm_sub:"Optimice el flujo de trabajo Apple de su equipo",
+    ov_ec_title:"Soluciones y ventajas de MacOS · iOS",
+    ov_ec_sub:"iCloud · Continuity · Handoff · AirDrop",
+    ov_ct_title:"Contáctenos en Digital Help",
+    ov_ct_sub:"WhatsApp · +57 316 914 1261",
+  }
+};
+
+/* ══════════════════════════════════════════════
+   KEYS THAT NEED innerHTML (contain accent span)
+   For hero h1, we render the accent word manually.
+══════════════════════════════════════════════ */
+// Words to highlight per language in the hero headline
+const ACCENT_WORDS = { en:"OPTIMIZE", fr:"OPTIMISER", pt:"OTIMIZAR", es:"OPTIMIZAR" };
+
+function applyLang(lang) {
+  const dict = T[lang];
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const val = dict[key];
+    if (!val) return;
+
+    if (key === 'hero_h1') {
+      // Inject accent span around the key action word
+      const word = ACCENT_WORDS[lang];
+      el.innerHTML = val.replace(word, `<span class="accent">${word}</span>`);
+    } else {
+      el.textContent = val;
+    }
+  });
+
+  // Update switcher state
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  try { localStorage.setItem('dh_lang', lang); } catch(e) {}
+}
+
+// Boot: detect saved or browser language
+(function boot() {
+  // Apply admin overrides from the admin panel
+  try {
+    const saved = JSON.parse(localStorage.getItem('dh_admin_content'));
+    if (saved) {
+      // Contact info
+      if (saved.whatsapp) {
+        document.querySelectorAll('.contact-value').forEach(el => {
+          if (el.textContent.includes('316')) el.textContent = saved.whatsapp;
+        });
+      }
+      if (saved.email) {
+        document.querySelectorAll('a[href^="mailto"]').forEach(el => {
+          el.href = 'mailto:' + saved.email;
+        });
+        document.querySelectorAll('.contact-value').forEach(el => {
+          if (el.textContent.includes('@')) el.textContent = saved.email;
+        });
+      }
+      if (saved.walink) {
+        document.querySelectorAll('a[href^="https://wa.me"]').forEach(el => {
+          el.href = 'https://wa.me/' + saved.walink;
+        });
+      }
+      // Override translation keys with admin values
+      const overrides = {
+        hero_lead: { es: saved.lead_es, en: saved.lead_en, fr: saved.lead_fr, pt: saved.lead_pt },
+        tagline:   { es: saved.tag_es,  en: saved.tag_en,  fr: saved.tag_fr,  pt: saved.tag_pt },
+        hero_cta1: { es: saved.cta_es,  en: saved.cta_en,  fr: saved.cta_fr,  pt: saved.cta_pt },
+      };
+      ['es','en','fr','pt'].forEach(lang => {
+        Object.entries(overrides).forEach(([key, vals]) => {
+          if (vals[lang]) T[lang][key] = vals[lang];
+        });
+      });
+    }
+  } catch(e) {}
+
+  let lang = 'en';
+  try { lang = localStorage.getItem('dh_lang') || lang; } catch(e) {}
+  const bl = navigator.language.slice(0,2).toLowerCase();
+  if (!localStorage.getItem('dh_lang') && ['fr','pt','es'].includes(bl)) lang = bl;
+  applyLang(lang);
+})();
+
+// Switcher clicks
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+/* ══════════════════════════════════════════════
+   STICKY NAV
+══════════════════════════════════════════════ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ══════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
